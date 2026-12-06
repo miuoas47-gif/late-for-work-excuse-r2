@@ -14,6 +14,9 @@ LINE = (
 )
 
 def main():
+    # The bounty wants exactly one sentence of 120-170 characters.
+    if len(LINE) < 120 or len(LINE) > 170 or LINE.count(".") != 1:
+        raise SystemExit("entry line breaks the one-line length rule")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     out_path = os.path.join(out_dir, "entry.txt")
     os.makedirs(out_dir, exist_ok=True)
